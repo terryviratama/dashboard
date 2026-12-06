@@ -3,13 +3,13 @@
 primaryColor = "#d33682"
 
 #backgroundColor for the main content area
-backgroundColor = "#003d4c"
+backgroundColor = "#ffffff"
 
 #backgroundColor use for sidebar and most interactive widget
-secondaryBackgroundColor = "#3a5157"
+secondaryBackgroundColor = "#ececec"
 
 #color used for almost all text
-textColor = "#fff"
+textColor = "#000000"
 
 [client]
 toolbarMode = "minimal"

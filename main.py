@@ -1,6 +1,12 @@
 import streamlit as st
 import pandas as pd
 
+# --- page config ---
+st.set_page_config(
+    page_title="sales_dashboard",
+    layout="wide"
+)
+
 # --- page setup ---
 about_page = st.Page(
     page= "views/about_me.py",
@@ -31,7 +37,7 @@ pg = st.navigation({
 })
 
 # --- logo on all pages---
-st.logo("dashboard/assets/tjo.png")
+st.logo("assets/tjo.png")
 st.sidebar.text("made with ❤️ by Terry") #memunculkan logo control+command+space
 
 

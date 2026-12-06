@@ -6,12 +6,18 @@ from form.contact import contact_form
 def show_contact_form():
     contact_form()
 
+# --- page config ---
+st.set_page_config(
+    page_title="about_me",
+    layout="centered"
+)
+
 # --- Hero section ---
 
 col1, col2 = st.columns(2,gap="small",vertical_alignment="center")
 
 with col1:
-    st.image("dashboard/assets/hai.png",width=230)
+    st.image("assets/hai.png",width=230)
 with col2:
     st.title("Terry Arya", anchor=False)
     st.write(
