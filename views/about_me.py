@@ -21,7 +21,7 @@ with col1:
 with col2:
     st.title("Terry Arya", anchor=False)
     st.write(
-        "Junior high school teacher, tech antusiasm, data-driven decision maker"
+        "Tech antusiasm, Data-driven decision maker"
     )
     if st.button("✉️ Contact Me"):
         show_contact_form()
@@ -45,7 +45,7 @@ st.write('\n')
 st.subheader('Hard Skills',anchor=False)
 st.write(
     '''
-    - Programing: Python (Streamlit,Pandas),SQL
+    - Programing: Python(Streamlit,Plotly,Pandas),SQL
     - Data Visualization: Data Studio, Google Sheet, Plotly
     - Modeling : Logistic regression, Linier regression, decision tree
     - Databases : MySQL

@@ -23,7 +23,7 @@ st.title("📈 Sales Dashboard",anchor="False", text_alignment="center")
 st.markdown("##")
 st.text("Please select the filter:")
 
-col1,col2,col3= st.columns([1,1,1.3],gap="small",width="stretch") #pengaturan proporsi tiap colom 1,1,1.3
+col1,col2,col3= st.columns([1,1.3,1.3],gap="small") #pengaturan proporsi tiap colom 1,1,1.3
 
 with col1:
     city = st.multiselect(
@@ -49,22 +49,26 @@ df_selection = df.query(
 # --- Top KPI's ---
 total_sales = int(df_selection["Total"].sum())
 average_rating = round(df_selection["Rating"].mean(),1) #round by 1 decimal
-star_rating = "⭐️" * round(average_rating)
+star_rating = ":material/star:" * round(average_rating)
 average_sale_by_transaction = round(df_selection["Total"].mean(),2)
+nett_income = total_sales * 95/100
 
-kpi1,kpi2,kpi3 = st.columns([1,1,1.3])
+kpi1,kpi2,kpi3,kpi4 = st.columns([1,1.3,1.3,1])
 with kpi1:
-    st.subheader("Total Sales:")
-    st.text(f"US $ {total_sales:,}") #dipisahkan per ribu
+    st.metric(label="Total Sales",value=f"US $ {total_sales:,}") #dipisahkan per ribu
 
 with kpi2:
-    st.subheader("Average Rating:")
-    st.text(f"{average_rating} {star_rating}")
+    st.metric(label="Average Rating",value=f"{average_rating} {star_rating}")
 
 with kpi3:
-    st.subheader("Average Sale Per Transaction")
-    st.text(f"US $ {average_sale_by_transaction}")
+    st.metric(label="Average Sale Per Transaction",value=f"US $ {average_sale_by_transaction}")
 
+with kpi4:
+    st.metric(
+        label="Nett Profit", 
+        value=f"US $ {nett_income:,}",
+        delta=f"{nett_income:.1f}% of Total"
+        )
 
 st.markdown("---") #buat garis pemisah
 
@@ -106,11 +110,32 @@ fig_hourly_sales.update_traces(
     line =dict(width=3),
     marker=dict(size =8, color="#00D4FF")
 )
+st.plotly_chart(fig_hourly_sales)
 
+pie1,pie2 = st.columns(2,gap="large",vertical_alignment="center")
+# -- sales by payment --
+sales_by_payment = df_selection.groupby(by=["Payment"])[["Total"]].sum().reset_index()
+fig_payment_sales= px.pie(
+    sales_by_payment,
+    values="Total",
+    names= "Payment",
+    title= "Sales by Payment",
+    template="plotly_dark",
+)
 
-st.plotly_chart(fig_hourly_sales, use_container_width=True)
+with pie1: 
+    st.plotly_chart(fig_payment_sales)
 
+# -- sales by branch --
+sales_by_branch = df_selection.groupby(by=["Branch"])[["Total"]].sum().reset_index()
+fig_branch_sales= px.pie(
+    sales_by_branch,
+    values="Total",
+    names= "Branch",
+    title= "Sales by Branch",
+    template="plotly_dark",
+)
 
-
-
+with pie2:
+    st.plotly_chart(fig_branch_sales)
 
